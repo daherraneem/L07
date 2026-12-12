@@ -124,6 +124,10 @@ The graph would be cheaper only if 131,032 + 15,700n < 8,600n, that is, 7,100n <
 
 In the kg-a session we ran `/remote-control` and then sent a question from Chrome: *"How many sheets and rows does countries.xlsx have? Which folder are you running in?"* The answer came from the session on the PC, with the PC's files, tools and permission prompts. Only the window changed. The model is the reasoning, and the **harness** (Claude Code on this PC) is the reach: what it can see, what it can touch, and what it must ask before acting. Remote Control relays messages to a harness that keeps running locally. It does not move the work to the cloud. *(The session link is intentionally not included here: it works like a key, see step 17.)*
 
+![Remote Control session in the browser](assets/screenshots/step12-remote-control.png)
+
+*Screenshot from a repeat of this step on 2026-12-12, in a session running in the `L07` folder: the browser asks, and the session on the PC answers from its local files.*
+
 ### Step 13: The peer coordinator
 
 kg-b got the **coordinator** role: it owns the Nobel graph, it asks the kg-a session for any country data, it never reads `..\kg-a` files itself, and it treats kg-a's replies as **information, not approval**.
