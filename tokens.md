@@ -6,15 +6,17 @@
 |---|---|
 | Step 9 · direct read of both Excel files (measure.md) | 8,600 per question |
 | Step 10 · graph queries on both graphs (measure.md) | 15,700 per question |
-| Build kg-a (cost.json, input tokens) | 65,850 |
-| Build kg-b (cost.json, input tokens) | 65,182 |
+| Build kg-a (cost.json) | 65,850 |
+| Build kg-b (cost.json) | 65,182 |
 | **Build both graphs** | **131,032** (one-time) |
+
+Precision: `/context` rounds to 0.1k, so each per-question cost is accurate to about ±100 tokens, from one run each. The build figures are the extraction subagent's total tokens (cost.json lists them all as input) and leave out what the main session spent running graphify, so the real build cost is higher.
 
 ## Comparison
 
 | method | cost per question | answer (full / partial) |
 |---|---|---|
-| Direct reads of both Excel files | 8,600 | full (correct top-5 answer) |
+| Direct reads of both Excel files | 8,600 | full (correct top-5: Faroe Islands, Saint Lucia, Iceland, Sweden, Switzerland) |
 | Build both graphs + graph queries | 15,700 (+131,032 one-time build) | none (not even partial: the graphs have no per-country numbers) |
 
 ## Break-even

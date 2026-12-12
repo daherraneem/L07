@@ -1,7 +1,7 @@
 # L07 prompts
 
 The prompts we gave Claude Code during L07, in order, copied from the session history.
-Times are local (UTC+2) on 2026-12-08. **Folder** is the session's working folder.
+Every lab step 1–18 has its own heading; the submission prompts (A1–A5) follow. Times are local (UTC+2), on 2026-12-08 unless stated. **Folder** is the session's working folder.
 Messages exchanged between sessions (PING/PONG, the population request and reply) are not prompts we typed. They are summarised in the main [README](../README.md#step-14-pingpong-between-sessions).
 
 ---
@@ -70,9 +70,9 @@ List every country in ByCountry that has no exact match
 in the Info sheet of countries.xlsx. Do not change any file.
 ```
 
-## Steps 6–8 · graphify (kg-b 18:44, kg-a 18:51)
+## Step 6 · Install graphify and set the workaround (kg-b 18:44, kg-a 18:51)
 
-Given to each session before `/graphify`, because Windows blocks `graphify.exe` (see the install problems in the main README):
+The installation was done in the terminal. This prompt was given to each session before `/graphify`, because Windows blocks `graphify.exe` (see the install problems in the main README):
 
 ```text
 Note: on this PC, Windows blocks graphify.exe. Whenever you or the
@@ -80,10 +80,18 @@ graphify skill need to run the "graphify" command, run instead:
 uv run --python 3.12 --with "graphifyy[office]" python -m graphify
 (followed by the same arguments). Reply "ok".
 ```
+
+## Step 7 · Build the Nobel graph (kg-b, 18:45)
+
 ```text
 /graphify .
 ```
-Then in kg-a:
+
+## Step 8 · Build the countries graph (kg-a, 18:52)
+
+```text
+/graphify .
+```
 ```text
 How many nodes, edges and communities does the graph have,
 and how many tokens did the build cost? Check graphify-out/cost.json.
@@ -200,6 +208,8 @@ uv run --python 3.12 --with "graphifyy[office]" python -m graphify
 Do not read ..\kg-a files yourself.
 ```
 
+The same prompt was sent again at 19:44. The coordinator replied that the mission was already done and did not run it again.
+
 ## Step 16 · Review the answer (kg-b, 19:46)
 
 ```text
@@ -210,7 +220,11 @@ Mark the Taiwan and Iceland population figures in combined-answer.md as
 your own approximations, not data from kg-a. Make no other changes.
 ```
 
-## Steps 17–18 · Safety answers and reflection (L07 root, 19:55)
+## Step 17 · Safety answers (L07 root, 19:55)
+
+We answered the three safety questions ourselves and passed the answers to Claude inside the step 18 prompt below ("Our safety answers").
+
+## Step 18 · Reflection (L07 root, 19:55–19:57)
 
 ```text
 Write reflection.md in this folder from measure.md, tokens.md,
@@ -241,4 +255,76 @@ Explain in 2-3 sentences why a knowledge graph fits: customers, product
 features and complaint types are nodes; "reviewed", "complained about"
 and "belongs to segment" are edges; the answer needs walking from a
 segment to a complaint to a feature across thousands of reviews.
+```
+
+---
+
+# Submission prompts
+
+## A1 · Prepare the submission (L07 root, 2026-12-11 23:37)
+
+```text
+Prepare this folder as my L07 GitHub submission (group code rr-mkcom,
+students Raneem Daher and Raghad Rabah).
+1. Take screenshots yourself (headless Chrome / Playwright) and save
+   them in assets/screenshots/: kg-a and kg-b graphify-out/graph.html,
+   and rendered views of measure.md, tokens.md, kg-b/combined-answer.md.
+   For the two Excel workbooks, render each sheet's first rows and its
+   table name to an HTML page and screenshot it. Check each PNG is not
+   blank.
+2. Write README.md in the root: goal, folder structure, steps 1-18 with
+   the matching screenshots, the two install problems and fixes, the
+   "no Israel node" finding, the token analysis and break-even, Remote
+   Control, the peer coordinator, safety answers (step 17), insights
+   from reflection.md, a link to prompts/README.md, and paste
+   PROGRESS_LOG.md as a "Progress Log" section. No Remote Control links.
+3. Add a .gitignore for Excel lock files (~$*) and caches.
+4. git init, then make several meaningful commits (data, graphs,
+   measurements, peer mission, prompts, README), not one big commit.
+Tell me if git or gh is missing.
+```
+
+## A2 · Check the folder (L07 root, 2026-12-12 18:32)
+
+```text
+Check the state of this L07 submission folder:
+1. Does README.md embed all 13 images in assets/screenshots and
+   include the Progress Log and a link to prompts/README.md?
+2. Is this a git repository, and how many commits does it have?
+If git is not initialized or has fewer than 5 commits, initialize it
+and make several meaningful commits (data, graphs, measurements, peer
+mission, prompts, README). Report what you found and what you did.
+```
+
+## A3 · Repeat Remote Control from the browser (L07 root, 2026-12-12 18:44)
+
+After `/remote-control`:
+
+```text
+Which folder are you running in? How many sheets does kg-a\countries.xlsx have?
+```
+
+## A4 · Add the screenshot (L07 root, 2026-12-12 18:47)
+
+A first attempt from the clipboard (18:46) failed because the clipboard held text.
+
+```text
+Copy the newest PNG from my Pictures\Screenshots folder to
+assets/screenshots/step12-remote-control.png, check it does not show
+a claude.ai/code/session link, add it to the Remote Control section
+of README.md, and commit.
+```
+
+## A5 · Red-team review (L07 root, 2026-12-12 19:02)
+
+```text
+Act as a red-team expert panel with 3 reviewers: a strict grader,
+a data-accuracy checker and a security reviewer. Review README.md,
+prompts/, assets/screenshots and all .md result files against the
+L07 slide checkpoints (steps 4, 7, 11, 15) and the submission rules:
+professional README with screenshots, explanations, analysis and
+insights; prompts numbered with no gaps; Progress Log; no session
+links or secrets. List every problem you find, then fix them and
+commit with a clear message. Add a short "Red-team review" section
+to README.md summarizing what was found and fixed.
 ```

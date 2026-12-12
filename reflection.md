@@ -9,7 +9,7 @@ Sources: `measure.md`, `tokens.md`, `kg-b/combined-answer.md`, and our answers f
 | Direct read of both Excel files (step 9) | 8,600 tokens | 0 | Full and correct |
 | Graph queries on both graphs (step 10) | 15,700 tokens | 131,032 tokens (kg-a 65,850 + kg-b 65,182) | None, not even partial |
 
-**Correctness.** The graph path failed outright. graphify stored the *structure* of each workbook (sheets, columns, where the data came from), not the per-country values. There is no "Israel" node and no population or laureate count per country. The only number in kg-b's graph was the US count (426). A graph cannot answer a question about values it never stored.
+**Correctness.** The graph path failed outright. graphify stored the *structure* of each workbook (sheets, columns, where the data came from), not the per-country values. There is no "Israel" node and no population or laureate count per country. The only per-country number in kg-b's graph was the US count (426). Its other numbers were the six category totals and a note that Taiwan's count is the range "1-6". A graph cannot answer a question about values it never stored.
 
 **Cost.** A graph query cost 7,100 tokens more than a direct read, so the gap grows with every question:
 
@@ -27,7 +27,7 @@ Because the graphs had no per-country numbers, we changed the step 15 prompt so 
 - **kg-b (coordinator)** read the laureate counts from `nobel.xlsx` (ByCountry sheet). It still ran `graphify query`, but the graph only described the workbook.
 - **kg-a** read the populations for all 27 countries from `countries.xlsx` (Population sheet). Its 38-node graph held no per-country numbers either.
 
-The result is in `kg-b/combined-answer.md`: Sweden (3.20 per million), Switzerland (2.94) and Austria (2.71) lead, and Israel is 10th (14 laureates, 1.36 per million). It comes with caveats: only the top 25 countries by count were checked (Iceland would score about 7.5 per million but was not requested), Taiwan was left out because its count is a range, and the population dates differ.
+The result is in `kg-b/combined-answer.md`: Sweden (3.20 per million), Switzerland (2.94) and Austria (2.71) lead, and Israel is 10th (14 laureates, 1.36 per million). That holds only among the 27 countries checked. Over all countries, Faroe Islands (17.98), Saint Lucia (10.86) and Iceland (7.54) lead, as step 9 had already found, and Israel is 15th. The lesson: the top-25 shortlist, not the arithmetic, decided the result. Other caveats: Taiwan was left out because its count is a range, and the population dates differ.
 
 ## 2. What Remote Control showed us about harness vs model
 

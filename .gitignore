@@ -11,6 +11,12 @@ __pycache__/
 # graphify caches (rebuildable; graph.json, graph.html and GRAPH_REPORT.md are kept)
 **/graphify-out/cache/
 **/graphify-out/.graphify_chunk_*.json
+# holds an absolute local path
+**/graphify-out/.graphify_root
+
+# Secrets
+.env
+.env.*
 
 # OS / editor
 Thumbs.db
